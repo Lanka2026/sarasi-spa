@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarasi Spa - Booking System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f7f3f0;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #d4a373, #faedcd);
+            color: #4a3728;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e9e0d2;
+        }
+
+        .step-title {
+            font-size: 18px;
+            color: #d4a373;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 2px solid #faedcd;
+            padding-bottom: 10px;
+        }
+
+        .btn-option {
+            display: block;
+            width: 100%;
+            background: #fff;
+            border: 2px solid #e6ccb2;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a3728;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .btn-option:hover {
+            background: #faedcd;
+            border-color: #d4a373;
+            transform: translateY(-2px);
+        }
+
+        .btn-option .price {
+            float: right;
+            color: #b58250;
+            font-weight: bold;
+        }
+
+        /* Girls Grid */
+        .girls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .girl-card {
+            border: 2px solid #e6ccb2;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .girl-card:hover, .girl-card.selected {
+            border-color: #d4a373;
+            background: #faedcd;
+        }
+
+        .girl-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #e9e0d2;
+            display: block;
+        }
+
+        .girl-info {
+            padding: 10px;
+        }
+
+        .girl-name {
+            font-weight: bold;
+            color: #4a3728;
+            font-size: 16px;
+        }
+
+        .girl-age {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #4a3728;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .form-control:focus {
+            border-color: #d4a373;
+            outline: none;
+        }
+
+        /* Payment Details Box */
+        .payment-box {
+            background: #fdfaf6;
+            border: 1px dashed #d4a373;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-title {
+            font-weight: bold;
+            color: #b58250;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* Main Buttons */
+        .btn-main {
+            display: block;
+            width: 100%;
+            background: #d4a373;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-main:hover {
+            background: #c29262;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20ba5a;
+        }
+
+        .btn-back {
+            background: #e0e0e0;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .btn-back:hover {
+            background: #d4d4d4;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .trust-badge {
+            text-align: center;
+            color: #2e7d32;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Sarasi Spa</h1>
+        <p>Upstairs on Sarasa Hotel (Pvt) Ltd, Kelaniya</p>
+    </div>
+
+    <div class="container">
+
+        <!-- STEP 1: Select Service -->
+        <div id="step1" class="card">
+            <div class="step-title">ඔබට අවශ්‍ය සේවාව තෝරන්න (Select Service)</div>
+            <button class="btn-option" onclick="selectService('Full Body Massage', 5000)">
+                Full Body Massage <span class="price">Rs 5,000</span>
+            </button>
+            <button class="btn-option" onclick="selectService('Normal Massage', 3000)">
+                Normal Massage <span class="price">Rs 3,000</span>
+            </button>
+            <button class="btn-option" onclick="selectService('Video Call Service', 1000)">
+                Video Call <span class="price">Rs 1,000</span>
+            </button>
+            <button class="btn-option" onclick="selectService('Outcall Service (ගෙදරට)', 7000)">
+                Gedarat Genath Karanna <span class="price">Rs 7,000</span>
+            </button>
+            <div class="trust-badge">🔒 100% Real & Safe (හොර බොරු නැත)</div>
+        </div>
+
+        <!-- STEP 2: Select Girl -->
+        <div id="step2" class="card hidden">
+            <div class="step-title">ගැහැණු ළමයෙකු තෝරාගන්න (Select Girl)</div>
+            <div class="girls-grid">
+                
+                <!-- === SPA / OUTCALL GIRLS === -->
+                <div class="girl-card spa-girl" onclick="selectGirl('Asha', 19)">
+                    <img class="girl-img" src="https://i.ibb.co/F467cbmN/image.jpg" alt="Asha">
+                    <div class="girl-info"><div class="girl-name">Asha</div><div class="girl-age">වයස: 19</div></div>
+                </div>
+
+                <div class="girl-card spa-girl" onclick="selectGirl('Kavindi', 21)">
+                    <img class="girl-img" src="https://i.ibb.co/6cL1yxXT/image.jpg" alt="Kavindi">
+                    <div class="girl-info"><div class="girl-name">Kavindi</div><div class="girl-age">වයස: 21</div></div>
+                </div>
+
+                <div class="girl-card spa-girl" onclick="selectGirl('Piyumi', 22)">
+                    <img class="girl-img" src="https://i.ibb.co/prjmwFDD/image.jpg" alt="Piyumi">
+                    <div class="girl-info"><div class="girl-name">Piyumi</div><div class="girl-age">වයස: 22</div></div>
+                </div>
+
+                <div class="girl-card spa-girl" onclick="selectGirl('Nisansala', 24)">
+                    <img class="girl-img" src="https://i.ibb.co/s9J7JqZd/image.jpg" alt="Nisansala">
+                    <div class="girl-info"><div class="girl-name">Nisansala</div><div class="girl-age">වයස: 24</div></div>
+                </div>
+
+                <div class="girl-card spa-girl" onclick="selectGirl('Dilini', 24)">
+                    <img class="girl-img" src="https://i.ibb.co/BVKdmt1t/image.jpg" alt="Dilini">
+                    <div class="girl-info"><div class="girl-name">Dilini</div><div class="girl-age">වයස: 24</div></div>
+                </div>
+
+                <div class="girl-card spa-girl" onclick="selectGirl('Shanika', 28)">
+                    <img class="girl-img" src="https://i.ibb.co/23JgP5xw/image.jpg" alt="Shanika">
+                    <div class="girl-info"><div class="girl-name">Shanika</div><div class="girl-age">වයස: 28</div></div>
+                </div>
+
+                <!-- === VIDEO CALL GIRLS === -->
+                <div class="girl-card vcall-girl" onclick="selectGirl('Maya', 31)">
+                    <img class="girl-img" src="https://i.ibb.co/BHFLsQNW/image.jpg" alt="Maya">
+                    <div class="girl-info"><div class="girl-name">Maya</div><div class="girl-age">වයස: 31</div></div>
+                </div>
+
+                <div class="girl-card vcall-girl" onclick="selectGirl('Sonia', 34)">
+                    <img class="girl-img" src="https://i.ibb.co/k7gC4vj/image.jpg" alt="Sonia">
+                    <div class="girl-info"><div class="girl-name">Sonia</div><div class="girl-age">වයස: 34</div></div>
+                </div>
+
+                <div class="girl-card vcall-girl" onclick="selectGirl('Tina', 40)">
+                    <img class="girl-img" src="https://i.ibb.co/Wvh8RwCV/image.jpg" alt="Tina">
+                    <div class="girl-info"><div class="girl-name">Tina</div><div class="girl-age">වයස: 40</div></div>
+                </div>
+
+                <div class="girl-card vcall-girl" onclick="selectGirl('Priya', 43)">
+                    <img class="girl-img" src="https://i.ibb.co/273Ts9PP/image.jpg" alt="Priya">
+                    <div class="girl-info"><div class="girl-name">Priya</div><div class="girl-age">වයස: 43</div></div>
+                </div>
+
+            </div>
+            <button class="btn-main btn-back" onclick="goBack(1)">ආපසු (Back)</button>
+        </div>
+
+        <!-- STEP 3: Outcall Form -->
+        <div id="step3-outcall" class="card hidden">
+            <div class="step-title">ඔබේ විස්තර ඇතුළත් කරන්න (Your Details)</div>
+            <div class="form-group">
+                <label>නම (Name):</label>
+                <input type="text" id="custName" class="form-control" placeholder="ඔබේ නම">
+            </div>
+            <div class="form-group">
+                <label>ලිපිනය (Address):</label>
+                <input type="text" id="custAddress" class="form-control" placeholder="ගෙදර ලිපිනය">
+            </div>
+            <div class="form-group">
+                <label>දුරකථන අංකය (Phone Number):</label>
+                <input type="tel" id="custPhone" class="form-control" placeholder="07xxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>දිනය (Date):</label>
+                <input type="date" id="custDate" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>වේලාව (Time):</label>
+                <input type="time" id="custTime" class="form-control">
+            </div>
+            <button class="btn-main" onclick="proceedToPaymentFromOutcall()">මීළඟ පියවර (Next)</button>
+            <button class="btn-main btn-back" onclick="goBack(2)">ආපසු (Back)</button>
+        </div>
+
+        <!-- STEP 4: Payment Page -->
+        <div id="step-payment" class="card hidden">
+            <div class="step-title">මුදල් ගෙවීම (Payment)</div>
+            
+            <p style="font-weight: bold; text-align: center; margin-bottom: 15px;" id="summaryText"></p>
+
+            <div class="payment-box">
+                <div class="payment-title">💳 Bank Transfer Details:</div>
+                <p><strong>Bank:</strong> Sampath bnk</p>
+                <p><strong>Account Name:</strong> Thiranagama</p>
+                <p><strong>Account Number:</strong>117556222040</p>
+            </div>
+
+            <div class="payment-box">
+                <div class="payment-title">📱 Ez Cash Details:</div>
+                <p><strong>Ez Cash Number:</strong> 0776589088</p>
+            </div>
+
+            <p style="font-size: 14px; color: red; font-weight: bold; text-align: center; margin-bottom: 15px;">
+                ⚠️ සල්ලි ගෙවා රිසිට්පත (Slip) පහත බටන් එක ක්ලික් කර WhatsApp කරන්න.
+            </p>
+
+            <button class="btn-main btn-whatsapp" onclick="sendToWhatsApp()">
+                සල්ලි ගෙවා WhatsApp කරන්න (Send Slip)
+            </button>
+            <button class="btn-main btn-back" onclick="handlePaymentBack()">ආපසු (Back)</button>
+        </div>
+
+    </div>
+
+    <script>
+        let booking = {
+            service: '', price: 0, girlName: '', girlAge: 0,
+            name: '', address: '', phone: '', date: '', time: ''
+        };
+
+        function selectService(serviceName, price) {
+            booking.service = serviceName;
+            booking.price = price;
+            
+            let isVcall = serviceName.includes('Video Call');
+            
+            document.querySelectorAll('.girl-card').forEach(card => {
+                if (isVcall) {
+                    if (card.classList.contains('vcall-girl')) card.style.display = 'block';
+                    else card.style.display = 'none';
+                } else {
+                    if (card.classList.contains('spa-girl')) card.style.display = 'block';
+                    else card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        }
+
+        function selectGirl(name, age) {
+            booking.girlName = name;
+            booking.girlAge = age;
+
+            document.getElementById('step2').classList.add('hidden');
+
+            if (booking.service.includes('Outcall')) {
+                document.getElementById('step3-outcall').classList.remove('hidden');
+            } else {
+                showPaymentPage();
+            }
+        }
+
+        function proceedToPaymentFromOutcall() {
+            booking.name = document.getElementById('custName').value;
+            booking.address = document.getElementById('custAddress').value;
+            booking.phone = document.getElementById('custPhone').value;
+            booking.date = document.getElementById('custDate').value;
+            booking.time = document.getElementById('custTime').value;
+
+            if(!booking.name || !booking.address || !booking.phone || !booking.date || !booking.time) {
+                alert('කරුණාකර සියලුම විස්තර ඇතුළත් කරන්න!');
+                return;
+            }
+
+            document.getElementById('step3-outcall').classList.add('hidden');
+            showPaymentPage();
+        }
+
+        function showPaymentPage() {
+            let summary = `තෝරාගත් සේවාව: ${booking.service}<br>ගාස්තුව: Rs ${booking.price}/=<br>තෝරාගත් කෙනා: ${booking.girlName} (වයස ${booking.girlAge})`;
+            document.getElementById('summaryText').innerHTML = summary;
+            document.getElementById('step-payment').classList.remove('hidden');
+        }
+
+        function goBack(step) {
+            if (step === 1) {
+                document.getElementById('step2').classList.add('hidden');
+                document.getElementById('step1').classList.remove('hidden');
+            } else if (step === 2) {
+                document.getElementById('step3-outcall').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            }
+        }
+
+        function handlePaymentBack() {
+            document.getElementById('step-payment').classList.add('hidden');
+            if (booking.service.includes('Outcall')) {
+                document.getElementById('step3-outcall').classList.remove('hidden');
+            } else {
+                document.getElementById('step2').classList.remove('hidden');
+            }
+        }
+
+        function sendToWhatsApp() {
+            let whatsappNumber = '94776589088'; 
+            let text = `Hello Sarasi Spa!%0A`;
+            text += `මම වෙබ් අඩවියෙන් Booking එකක් කලා.%0A%0A`;
+            text += `*විස්තර (Booking Details):*%0A`;
+            text += `- Service: ${booking.service}%0A`;
+            text += `- Price: Rs ${booking.price}/=%0A`;
+            text += `- Selected Girl: ${booking.girlName} (Age: ${booking.girlAge})%0A`;
+
+            if (booking.service.includes('Outcall')) {
+                text += `%0A*ගෙදරට ගෙන්වා ගැනීමේ විස්තර:*%0A`;
+                text += `- Name: ${booking.name}%0A`;
+                text += `- Address: ${booking.address}%0A`;
+                text += `- Phone: ${booking.phone}%0A`;
+                text += `- Date: ${booking.date}%0A`;
+                text += `- Time: ${booking.time}%0A`;
+            }
+
+            text += `%0Aමෙන්න මගේ සල්ලි ගෙවපු Slip එක. කරුණාකරලා අනුමත කරන්න.`;
+
+            let url = `https://wa.me/${whatsappNumber}?text=${text}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
